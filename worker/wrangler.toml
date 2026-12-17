@@ -1,0 +1,19 @@
+name = "ameer-qasim-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Existing shared D1 database; this portfolio's tables are prefixed aqpf_.
+# Local development works with zero Cloudflare account:
+#   npx wrangler d1 migrations apply portfolio10-db --local
+#   npx wrangler d1 execute portfolio10-db --local --file=../db/seed.sql
+#   npx wrangler dev --local
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio10-db"
+database_id = "3d3fafde-05ac-41f2-8fe3-abca55a49cd6"
+migrations_dir = "../migrations"
+
+# JWT_SECRET is a Worker secret in production (wrangler secret put JWT_SECRET).
+# It is intentionally NOT set here and has no fallback in code (fail-closed).
+# Local dev: copy .dev.vars.example to .dev.vars and set a local-only value.

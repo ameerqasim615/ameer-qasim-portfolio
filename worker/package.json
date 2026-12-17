@@ -1,0 +1,21 @@
+{
+  "name": "ameer-qasim-api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply portfolio10-db --local",
+    "db:seed:local": "wrangler d1 execute portfolio10-db --local --file=../db/seed.sql",
+    "db:migrate:remote": "wrangler d1 migrations apply portfolio10-db --remote",
+    "db:seed:remote": "wrangler d1 execute portfolio10-db --remote --file=../db/seed.sql"
+  },
+  "dependencies": { "hono": "^4.6.0" },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241200.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^3.99.0"
+  }
+}

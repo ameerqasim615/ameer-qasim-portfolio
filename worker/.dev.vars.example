@@ -1,0 +1,2 @@
+# Local development only — never commit a real secret.
+JWT_SECRET=replace-with-a-long-random-local-secret
