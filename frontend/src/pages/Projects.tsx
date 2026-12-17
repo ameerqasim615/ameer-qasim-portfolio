@@ -42,25 +42,25 @@ export function ProjectsPage() {
       <div className="absolute -left-32 top-20 h-96 w-96 rounded-full bg-violet-600/18 blur-[130px]" aria-hidden />
       <div className="absolute -right-32 top-64 h-96 w-96 rounded-full bg-cyan-500/14 blur-[130px]" aria-hidden />
       <div className="relative">
-        <SectionHead eyebrow="Portfolio" title="All" accent="Projects" sub={`${data.projects.length} live projects — full-stack platforms, dashboards, tools and landing pages, each with a real database, auth and admin panel where it counts.`} />
+        <div className="text-center [&_p]:mx-auto"><SectionHead eyebrow="Portfolio" title="All" accent="Projects" sub={`${data.projects.length} live projects — full-stack platforms, dashboards, tools and landing pages, each with a real database, auth and admin panel where it counts.`} /></div>
         <Reveal>
-          <div className="glass flex flex-col gap-4 rounded-3xl p-4 sm:p-5 lg:flex-row lg:items-center">
-            <label className="relative flex-1">
-              <Search size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search projects, tech, categories…" className="field !rounded-full !py-3 !pl-11" aria-label="Search projects" />
+          <div className="mx-auto max-w-2xl text-center">
+            <label className="relative block">
+              <Search size={20} className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search projects, tech, categories…" className="field !rounded-full !py-4 !pl-13 !pr-5 !text-base shadow-2xl shadow-black/40" aria-label="Search projects" />
             </label>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+            <div className="mt-5 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter by category">
               {categories.map((c) => (
                 <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}
-                  className={`rounded-full px-4 py-2 text-[13px] font-semibold transition ${cat === c ? 'grad-bg text-white shadow-lg shadow-violet-600/40' : 'border border-white/12 bg-white/[0.04] text-slate-300 hover:border-violet-400/50 hover:text-white'}`}>
+                  className={`min-h-11 rounded-full px-4 py-2.5 text-[13px] font-semibold transition ${cat === c ? 'grad-bg text-white shadow-lg shadow-violet-600/40' : 'border border-white/12 bg-white/[0.04] text-slate-300 hover:border-violet-400/50 hover:text-white'}`}>
                   {c}
                 </button>
               ))}
             </div>
+            <p className="mt-5 text-sm text-slate-400" aria-live="polite">
+              {searching ? 'Searching…' : `Showing ${shown.length} of ${data.projects.length} projects${cat !== 'All' ? ` in ${cat}` : ''}${query.trim() ? ` matching “${query.trim()}”` : ''}`}
+            </p>
           </div>
-          <p className="mt-5 text-sm text-slate-400" aria-live="polite">
-            {searching ? 'Searching…' : `Showing ${shown.length} of ${data.projects.length} projects${cat !== 'All' ? ` in ${cat}` : ''}${query.trim() ? ` matching “${query.trim()}”` : ''}`}
-          </p>
         </Reveal>
         {shown.length ? (
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -107,7 +107,7 @@ export function ProjectDetailPage() {
     );
   }
   const related = (data?.projects || []).filter((x) => x.slug !== p.slug && x.category === p.category).slice(0, 3);
-  const more = related.length ? related : (data?.projects || []).filter((x) => x.slug !== p.slug && x.featured === 1).slice(0, 3);
+  const more = related.length ? related : (data?.projects || []).filter((x) => x.slug !== p.slug).slice(0, 3);
   return (
     <main className="relative mx-auto w-full max-w-6xl px-5 pb-24 pt-32 sm:px-8 sm:pt-40">
       <div className="absolute -left-32 top-24 h-96 w-96 rounded-full bg-violet-600/18 blur-[130px]" aria-hidden />
@@ -116,7 +116,6 @@ export function ProjectDetailPage() {
           <Link to="/projects" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 transition hover:gap-3 hover:text-cyan-300"><ArrowLeft size={15} /> All Projects</Link>
           <div className="mt-7 flex flex-wrap items-center gap-2.5">
             <span className="glass rounded-full px-3.5 py-1.5 text-xs font-semibold text-cyan-200">{p.category}</span>
-            {p.featured === 1 && <span className="grad-bg rounded-full px-3.5 py-1.5 text-xs font-bold text-white">Featured Project</span>}
           </div>
           <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-white sm:text-6xl">{p.title}</h1>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-400 sm:text-lg">{p.short_desc}</p>
@@ -128,7 +127,7 @@ export function ProjectDetailPage() {
         <Reveal delay={120}>
           <div className="ring-grad glass mt-11 overflow-hidden rounded-[2rem]">
             {p.image_url ? (
-              <img src={p.image_url} alt={`${p.title} screenshot`} className="aspect-[16/9] w-full object-cover object-top" />
+              <img src={p.image_url} alt={`${p.title} screenshot`} width={1200} height={675} className="aspect-[16/9] w-full object-cover object-top" />
             ) : (
               <div className="flex aspect-[16/9] w-full items-center justify-center bg-[radial-gradient(ellipse_at_30%_20%,rgba(139,92,246,.45),transparent_55%),radial-gradient(ellipse_at_80%_90%,rgba(34,211,238,.4),transparent_55%),#0d0d1c]">
                 <span className="font-display text-7xl font-bold grad-text">{p.title.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
@@ -158,11 +157,11 @@ export function ProjectDetailPage() {
               <h2 className="flex items-center gap-2 font-display text-lg font-bold text-white"><Layers size={18} className="text-violet-300" /> Tech stack</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {p.tech.map((t) => <span key={t} className="rounded-full border border-violet-400/25 bg-violet-400/10 px-3 py-1.5 text-[13px] font-medium text-violet-100">{t}</span>)}
-                {!p.tech.length && <span className="text-sm text-slate-500">—</span>}
+                {!p.tech.length && <span className="text-sm text-slate-400">—</span>}
               </div>
               <dl className="mt-6 space-y-3 border-t border-white/8 pt-5 text-sm">
-                <div className="flex justify-between gap-4"><dt className="text-slate-500">Category</dt><dd className="font-semibold text-white">{p.category}</dd></div>
-                <div className="flex justify-between gap-4"><dt className="text-slate-500">Status</dt><dd className="font-semibold text-emerald-300">Live</dd></div>
+                <div className="flex justify-between gap-4"><dt className="text-slate-400">Category</dt><dd className="font-semibold text-white">{p.category}</dd></div>
+                <div className="flex justify-between gap-4"><dt className="text-slate-400">Status</dt><dd className="font-semibold text-emerald-300">Live</dd></div>
               </dl>
               <div className="mt-6 flex flex-col gap-2.5">
                 {p.live_url && <a href={p.live_url} target="_blank" rel="noreferrer" className="btn-glow grad-bg inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-white"><ExternalLink size={14} /> Open Live Site</a>}

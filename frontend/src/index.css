@@ -82,3 +82,11 @@ select.field option { background:#0b0b16; }
   .reveal { opacity:1; transform:none; }
   .marquee-track { animation: none; }
 }
+
+/* mobile: lighter effects, smooth animations */
+@media (max-width: 767px) {
+  .particle { display: none; }
+  .glass, .glass-strong { backdrop-filter: blur(8px); }
+  .marquee-track { animation-duration: 46s; }
+}
+:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; border-radius: 6px; }

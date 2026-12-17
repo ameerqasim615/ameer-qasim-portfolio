@@ -239,7 +239,7 @@ function ProfileEditor({ site, reload }: { site: SiteData; reload: () => Promise
             <div className="overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(ellipse_at_30%_10%,rgba(139,92,246,.4),transparent_60%),#0d0d1c]">
               {form.picture_url ? <img src={form.picture_url} alt="Profile preview" className="aspect-[4/4.4] w-full object-cover object-top" /> : <div className="flex aspect-[4/4.4] items-center justify-center text-sm text-slate-500">No picture</div>}
             </div>
-            <div className="mt-4">{text('picture_url', 'Picture URL', '/ameer.png')}</div>
+            <div className="mt-4">{text('picture_url', 'Picture URL', '/ameer.webp')}</div>
           </div>
           <div className="grid content-start gap-5 sm:grid-cols-2">
             {text('name', 'Full name *', 'Ameer Qasim')}
@@ -283,10 +283,11 @@ function ProfileEditor({ site, reload }: { site: SiteData; reload: () => Promise
 }
 
 const SETTING_KEYS: [string, string][] = [
-  ['about_heading', 'About section heading'],
-  ['skills_heading', 'Skills section heading'], ['experience_heading', 'Experience section heading'],
-  ['projects_heading', 'Projects section heading'], ['services_heading', 'Services section heading'],
-  ['contact_sub', 'Contact section sub-text'], ['footer_text', 'Footer text'],
+  ['fiverr_url', 'Fiverr profile URL'], ['upwork_url', 'Upwork profile URL'],
+  ['whatsapp_number', 'WhatsApp number (with country code)'],
+  ['about_intro', 'About page intro'], ['skills_intro', 'Skills page intro'],
+  ['services_intro', 'Services page intro'], ['experience_intro', 'Experience page intro'],
+  ['contact_sub', 'Contact page intro'], ['footer_text', 'Footer text'],
 ];
 function SettingsEditor({ site, reload }: { site: SiteData; reload: () => Promise<void> }) {
   const toast = useToast();
@@ -303,7 +304,9 @@ function SettingsEditor({ site, reload }: { site: SiteData; reload: () => Promis
   }
   const row = (key: string, label: string) => (
     <label key={key} className="block"><span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">{label} <span className="normal-case text-slate-600">({key})</span></span>
-      <input className="field" value={values[key] || ''} placeholder="Leave empty to use the default" onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))} /></label>
+      {(values[key] || '').length > 90 || key.includes('intro') || key.includes('desc')
+        ? <textarea className="field min-h-24 resize-y" value={values[key] || ''} placeholder="Leave empty to use the default" onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))} />
+        : <input className="field" value={values[key] || ''} placeholder="Leave empty to use the default" onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))} />}</label>
   );
   return (
     <section>
@@ -572,7 +575,7 @@ export default function Admin() {
         { key: 'long_desc', label: 'Long description', type: 'textarea' },
         { key: 'features', label: 'Features (one per line)', type: 'lines' },
         { key: 'tech', label: 'Tech stack (comma separated)', type: 'csv', span: true, placeholder: 'React, TypeScript, Cloudflare Workers' },
-        { key: 'image_url', label: 'Image URL', type: 'image', placeholder: '/projects/01.jpg', help: 'Preview appears below. Leave empty for a gradient cover.' },
+        { key: 'image_url', label: 'Image URL', type: 'image', placeholder: '/projects/01.webp', help: 'Preview appears below. Leave empty for a gradient cover.' },
         { key: 'live_url', label: 'Live URL', type: 'url', placeholder: 'https://…' },
         { key: 'github_url', label: 'GitHub URL', type: 'url', placeholder: 'https://github.com/…' },
         { key: 'featured', label: 'Featured on homepage', type: 'checkbox' },

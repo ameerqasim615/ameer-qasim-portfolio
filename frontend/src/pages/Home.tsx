@@ -1,11 +1,12 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight, Mail, MapPin, Github, Linkedin, Code2, Bot, Megaphone, Palette, Send,
-  Briefcase, GraduationCap, Award, Quote, Atom, Hexagon, Workflow, Sparkles, CheckCircle2, Layers, Database, Wrench, Globe,
+  ArrowRight, Mail, MapPin, Bot, Atom, Hexagon, Workflow, Sparkles, CheckCircle2,
 } from 'lucide-react';
-import { api, type SiteData } from '../lib/api';
-import { useSite, Reveal, Counter, Typing, SectionHead, ProjectCard, Loading, useToast, tiltProps } from '../components/ui';
+import type { SiteData } from '../lib/api';
+import { SKILL_CATEGORY_INFO } from '../lib/content';
+import { useSite, Reveal, Counter, Typing, SectionHead, ProjectCard, Loading, tiltProps } from '../components/ui';
+import { CAT_ICONS, SERVICE_ICONS, SocialLinks, CtaBand } from '../components/shared';
 
 const CHIPS = [
   { label: 'React', icon: Atom, color: 'text-cyan-300', cls: 'left-0 top-[16%] sm:-left-8', anim: 'anim-float' },
@@ -19,15 +20,13 @@ const PARTICLES = Array.from({ length: 26 }, (_, i) => ({
   size: 2 + (i % 3), delay: `${(i % 7) * 0.45}s`,
   bg: i % 2 ? 'rgba(34,211,238,.8)' : 'rgba(167,139,250,.8)',
 }));
-const SERVICE_ICONS: Record<string, typeof Code2> = { code: Code2, bot: Bot, megaphone: Megaphone, palette: Palette, globe: Globe, database: Database, wrench: Wrench, layers: Layers };
-const CAT_ICONS: Record<string, typeof Code2> = { Frontend: Code2, Backend: Layers, Databases: Database, 'AI & Automation': Bot, 'Digital Marketing': Megaphone, 'Graphic Design': Palette, Tools: Wrench };
 
 function Hero({ data }: { data: SiteData }) {
   const p = data.profile;
   const first = p.name.split(' ')[0] || 'Ameer';
   const rest = p.name.split(' ').slice(1).join(' ') || 'Qasim';
   return (
-    <section id="home" className="relative overflow-hidden pt-28 sm:pt-36">
+    <section id="home" className="relative overflow-hidden pt-32 sm:pt-40">
       <div className="grid-bg absolute inset-0" aria-hidden />
       <div className="absolute -left-40 top-0 h-[480px] w-[480px] rounded-full bg-violet-600/25 blur-[130px]" aria-hidden />
       <div className="absolute -right-32 top-40 h-[420px] w-[420px] rounded-full bg-cyan-500/20 blur-[130px]" aria-hidden />
@@ -54,7 +53,7 @@ function Hero({ data }: { data: SiteData }) {
           <Reveal delay={260}>
             <div className="mt-8 flex flex-wrap gap-3.5">
               <Link to="/projects" className="btn-glow grad-bg inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white">View Projects <ArrowRight size={16} /></Link>
-              <a href="#contact" className="glass inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition hover:border-cyan-400/50 hover:bg-white/8"><Mail size={16} /> Contact Me</a>
+              <Link to="/contact" className="glass inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition hover:border-cyan-400/50 hover:bg-white/8"><Mail size={16} /> Contact Me</Link>
             </div>
           </Reveal>
           <Reveal delay={340}>
@@ -66,11 +65,9 @@ function Hero({ data }: { data: SiteData }) {
                 </div>
               ))}
             </dl>
-            <div className="mt-9 flex flex-wrap items-center gap-3 text-sm text-slate-400">
-              {p.github && <a href={p.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="glass flex h-10 w-10 items-center justify-center rounded-full text-slate-200 transition hover:-translate-y-0.5 hover:border-violet-400/60"><Github size={17} /></a>}
-              {p.linkedin && <a href={p.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="glass flex h-10 w-10 items-center justify-center rounded-full text-slate-200 transition hover:-translate-y-0.5 hover:border-cyan-400/60"><Linkedin size={17} /></a>}
-              {p.email && <a href={`mailto:${p.email}`} aria-label="Email" className="glass flex h-10 w-10 items-center justify-center rounded-full text-slate-200 transition hover:-translate-y-0.5 hover:border-violet-400/60"><Mail size={17} /></a>}
-              {p.location && <span className="ml-1 inline-flex items-center gap-1.5"><MapPin size={15} className="text-cyan-300" /> {p.location}</span>}
+            <div className="mt-9">
+              <SocialLinks data={data} size="sm" />
+              {p.location && <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-slate-400"><MapPin size={15} className="text-cyan-300" /> {p.location}</p>}
             </div>
           </Reveal>
         </div>
@@ -83,7 +80,7 @@ function Hero({ data }: { data: SiteData }) {
               <div className="dots-bg absolute inset-0 opacity-40" aria-hidden />
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(139,92,246,.4),transparent_55%),radial-gradient(ellipse_at_85%_100%,rgba(34,211,238,.32),transparent_55%)]" aria-hidden />
               <span className="glass-strong absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold text-violet-200"><Sparkles size={12} className="text-cyan-300" /> Full Stack • AI</span>
-              <img src={p.picture_url || '/ameer.png'} alt={p.name} className="relative mx-auto aspect-[4/4.4] w-full object-cover object-top" />
+              <img src={p.picture_url || '/ameer.webp'} alt={p.name} width={615} height={640} fetchPriority="high" className="relative mx-auto aspect-[4/4.4] w-full object-cover object-top" />
               <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0a0a18] to-transparent" aria-hidden />
             </div>
             {CHIPS.map((c) => (
@@ -138,69 +135,6 @@ function Marquee({ data }: { data: SiteData }) {
   );
 }
 
-function Contact({ data }: { data: SiteData }) {
-  const toast = useToast();
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [busy, setBusy] = useState(false);
-  const set = (k: string, v: string) => { setForm((f) => ({ ...f, [k]: v })); setErrors((e) => ({ ...e, [k]: '' })); };
-  async function submit(e: FormEvent) {
-    e.preventDefault();
-    const errs: Record<string, string> = {};
-    if (form.name.trim().length < 2) errs.name = 'Please enter your name.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errs.email = 'Please enter a valid email address.';
-    if (form.subject.trim().length < 3) errs.subject = 'Please add a subject.';
-    if (form.message.trim().length < 10) errs.message = 'Message should be at least 10 characters.';
-    setErrors(errs);
-    if (Object.keys(errs).length) { toast('Please fix the highlighted fields.', false); return; }
-    setBusy(true);
-    try {
-      await api('/api/contact', { method: 'POST', body: JSON.stringify({ name: form.name.trim(), email: form.email.trim(), subject: form.subject.trim(), message: form.message.trim() }) });
-      toast('Message sent! I will get back to you soon.');
-      setForm({ name: '', email: '', subject: '', message: '' });
-    } catch (err) { toast(err instanceof Error ? err.message : 'Could not send message. Please try again.', false); }
-    finally { setBusy(false); }
-  }
-  const p = data.profile;
-  return (
-    <section id="contact" className="relative mx-auto w-full max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
-      <div className="absolute left-1/2 top-1/3 h-80 w-[560px] max-w-full -translate-x-1/2 rounded-full bg-violet-600/15 blur-[120px]" aria-hidden />
-      <div className="relative grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
-        <div>
-          <SectionHead eyebrow="Contact" title="Let's build" accent="something great" sub={data.settings.contact_sub || 'Have a project, an automation idea, or a campaign to run? Send a message — I usually reply within a day.'} />
-          <Reveal delay={120}>
-            <ul className="space-y-4 text-sm">
-              {p.email && <li><a href={`mailto:${p.email}`} className="glass flex items-center gap-3.5 rounded-2xl px-5 py-4 transition hover:border-violet-400/50"><Mail className="text-cyan-300" size={19} /><span><span className="block text-xs text-slate-400">Email me at</span><span className="font-semibold text-white">{p.email}</span></span></a></li>}
-              {p.location && <li className="glass flex items-center gap-3.5 rounded-2xl px-5 py-4"><MapPin className="text-violet-300" size={19} /><span><span className="block text-xs text-slate-400">Location</span><span className="font-semibold text-white">{p.location}</span></span></li>}
-              {p.availability && <li className="glass flex items-center gap-3.5 rounded-2xl px-5 py-4"><span className="pulse-dot h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400" /><span><span className="block text-xs text-slate-400">Availability</span><span className="font-semibold text-white">{p.availability}</span></span></li>}
-            </ul>
-          </Reveal>
-        </div>
-        <Reveal delay={160}>
-          <form onSubmit={submit} noValidate className="ring-grad glass rounded-3xl p-6 sm:p-8">
-            <div className="grid gap-5 sm:grid-cols-2">
-              <label className="block"><span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">Your name *</span>
-                <input className="field" value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="John Smith" autoComplete="name" />
-                {errors.name && <span className="mt-1 block text-xs text-rose-300">{errors.name}</span>}</label>
-              <label className="block"><span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">Your email *</span>
-                <input className="field" type="email" value={form.email} onChange={(e) => set('email', e.target.value)} placeholder="you@company.com" autoComplete="email" />
-                {errors.email && <span className="mt-1 block text-xs text-rose-300">{errors.email}</span>}</label>
-            </div>
-            <label className="mt-5 block"><span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">Subject *</span>
-              <input className="field" value={form.subject} onChange={(e) => set('subject', e.target.value)} placeholder="New website / automation project" />
-              {errors.subject && <span className="mt-1 block text-xs text-rose-300">{errors.subject}</span>}</label>
-            <label className="mt-5 block"><span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">Message *</span>
-              <textarea className="field min-h-36 resize-y" value={form.message} onChange={(e) => set('message', e.target.value)} placeholder="Tell me about your project, timeline and goals…" />
-              {errors.message && <span className="mt-1 block text-xs text-rose-300">{errors.message}</span>}</label>
-            <button disabled={busy} className="btn-glow grad-bg mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white disabled:opacity-60 sm:w-auto">
-              {busy ? 'Sending…' : <>Send Message <Send size={15} /></>}
-            </button>
-          </form>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
 
 export default function Home() {
   const { data, loading, live } = useSite();
@@ -211,68 +145,69 @@ export default function Home() {
   }, [data]);
   if (loading || !data) return <div className="pt-24"><Loading label="Loading portfolio…" /></div>;
   const p = data.profile;
-  const featured = data.projects.filter((x) => x.featured === 1);
-  const shown = (featured.length ? featured : data.projects).slice(0, 6);
-  const courses = data.education.filter((e) => e.kind === 'course');
-  const edu = data.education.filter((e) => e.kind !== 'course');
+  const shown = data.projects.slice(0, 6);
+  const aboutFirst = (p.about || p.tagline).split(/\n+/).filter(Boolean)[0] || '';
 
   return (
     <main>
-      {!live && <p className="mx-auto mt-20 w-fit max-w-[92vw] rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-center text-xs text-amber-200">Live API is unreachable right now — showing the latest saved content.</p>}
+      {!live && <p className="mx-auto mt-24 w-fit max-w-[92vw] rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-center text-xs text-amber-200">Live API is unreachable right now — showing the latest saved content.</p>}
       <Hero data={data} />
 
-      {/* About */}
-      <section id="about" className="mx-auto w-full max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
+      {/* About highlight */}
+      <section className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-[.85fr_1.15fr]">
           <Reveal>
             <div className="ring-grad glass relative mx-auto max-w-md overflow-hidden rounded-[2rem]">
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_10%,rgba(139,92,246,.4),transparent_55%),radial-gradient(ellipse_at_90%_95%,rgba(34,211,238,.3),transparent_55%)]" aria-hidden />
-              <img src={p.picture_url || '/ameer.png'} alt={p.name} loading="lazy" className="relative aspect-[4/4.2] w-full object-cover object-top" />
-              <div className="glass-strong absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl px-5 py-3.5">
-                <span><span className="block font-display font-bold text-white">{p.name}</span><span className="text-xs text-slate-400">{p.roles[0]}</span></span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300"><span className="pulse-dot h-2 w-2 rounded-full bg-emerald-400" />{p.availability}</span>
+              <img src={p.picture_url || '/ameer.webp'} alt={p.name} loading="lazy" className="relative aspect-[4/4.2] w-full object-cover object-top" />
+              <div className="glass-strong absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl px-5 py-3.5">
+                <span className="min-w-0"><span className="block truncate font-display font-bold text-white">{p.name}</span><span className="block truncate text-xs text-slate-400">{p.roles[0]}</span></span>
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-emerald-300"><span className="pulse-dot h-2 w-2 rounded-full bg-emerald-400" />{p.availability}</span>
               </div>
             </div>
           </Reveal>
           <div>
-            <SectionHead eyebrow="About Me" title={data.settings.about_heading || 'Developer, automator,'} accent={data.settings.about_heading ? '' : 'marketer'} />
+            <SectionHead eyebrow="About Me" title="Developer, automator," accent="marketer" />
             <Reveal delay={100}>
-              <div className="-mt-4 space-y-4 text-[15px] leading-relaxed text-slate-400 sm:text-base">
-                {(p.about || p.tagline).split(/\n+/).filter(Boolean).map((para, i) => <p key={i}>{para}</p>)}
-              </div>
+              <p className="-mt-4 text-[15px] leading-relaxed text-slate-400 sm:text-base">{aboutFirst}</p>
               <ul className="mt-7 grid gap-3 sm:grid-cols-2">
                 {['15+ production websites live on Cloudflare', 'Real databases, auth & admin dashboards', 'AI workflows with n8n, Gemini & ChatGPT', 'Meta & TikTok ads + Canva creatives'].map((t) => (
                   <li key={t} className="flex items-start gap-2.5 text-sm text-slate-300"><CheckCircle2 size={17} className="mt-0.5 shrink-0 text-cyan-300" />{t}</li>
                 ))}
               </ul>
               <div className="mt-8 flex flex-wrap gap-3.5">
-                <a href="#contact" className="btn-glow grad-bg inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white">Hire Me <ArrowRight size={15} /></a>
-                <Link to="/projects" className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:border-violet-400/50">See My Work</Link>
+                <Link to="/about" className="btn-glow grad-bg inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white">Read My Story <ArrowRight size={15} /></Link>
+                <Link to="/experience" className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:border-violet-400/50">Experience</Link>
               </div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Skills */}
-      <section id="skills" className="relative scroll-mt-24 border-y border-white/6 bg-white/[0.015] py-20 sm:py-28">
+      {/* Skills preview */}
+      <section className="relative border-y border-white/6 bg-white/[0.015] py-20 sm:py-24">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <SectionHead eyebrow="My Stack" title={data.settings.skills_heading || 'Skills &'} accent={data.settings.skills_heading ? '' : 'Expertise'} sub="The tools I use every day to design, build, automate and grow digital products." />
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHead eyebrow="My Stack" title="Skills &" accent="Expertise" sub="The tools I use every day to design, build, automate and grow digital products." />
+            <Reveal delay={120}><Link to="/skills" className="mb-10 inline-flex items-center gap-2 border-b border-cyan-400/50 pb-1 text-sm font-semibold text-white transition hover:gap-3 hover:text-cyan-300 sm:mb-14">All Skills in Detail <ArrowRight size={15} /></Link></Reveal>
+          </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {skillGroups.map(([cat, names], i) => {
               const Icon = CAT_ICONS[cat] || Sparkles;
               return (
                 <Reveal key={cat} delay={(i % 3) * 90} className="h-full">
-                  <div {...tiltProps()} className="tilt glass h-full rounded-3xl p-6">
+                  <Link to="/skills" {...tiltProps()} className="tilt glass block h-full rounded-3xl p-6">
                     <div className="flex items-center gap-3">
-                      <span className="grad-bg flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-lg shadow-violet-600/40"><Icon size={20} /></span>
+                      <span className="grad-bg flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg shadow-violet-600/40"><Icon size={20} /></span>
                       <h3 className="font-display text-lg font-bold text-white">{cat}</h3>
-                      <span className="ml-auto text-xs font-semibold text-slate-500">{names.length}</span>
+                      <span className="ml-auto text-xs font-semibold text-slate-400">{names.length}</span>
                     </div>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {names.map((name) => <span key={name} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[13px] font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-200">{name}</span>)}
+                    {SKILL_CATEGORY_INFO[cat]?.blurb && <p className="mt-3.5 text-sm leading-relaxed text-slate-400">{SKILL_CATEGORY_INFO[cat].blurb}</p>}
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {names.slice(0, 6).map((name) => <span key={name} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[13px] font-medium text-slate-200">{name}</span>)}
+                      {names.length > 6 && <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 text-[13px] font-semibold text-cyan-200">+{names.length - 6} more</span>}
                     </div>
-                  </div>
+                  </Link>
                 </Reveal>
               );
             })}
@@ -280,117 +215,47 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Experience + Education */}
-      <section id="experience" className="mx-auto w-full max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
-        <SectionHead eyebrow="Journey" title={data.settings.experience_heading || 'Experience &'} accent={data.settings.experience_heading ? '' : 'Education'} />
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <Reveal><h3 className="mb-7 flex items-center gap-2.5 font-display text-xl font-bold text-white"><Briefcase className="text-violet-300" size={20} /> Work Experience</h3></Reveal>
-            <div className="relative space-y-6 border-l border-white/10 pl-7">
-              {data.experience.map((ex, i) => (
-                <Reveal key={ex.id} delay={i * 90}>
-                  <article className="glass relative rounded-3xl p-6">
-                    <span className="grad-bg absolute -left-[37px] top-7 h-4 w-4 rounded-full border-4 border-[#05050a]" aria-hidden />
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h4 className="font-display text-lg font-bold text-white">{ex.role}</h4>
-                      <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-[11px] font-semibold text-cyan-200">{ex.period}</span>
-                    </div>
-                    <p className="mt-1 text-sm font-semibold grad-text">{ex.company}</p>
-                    {ex.bullets.length > 0 && (
-                      <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-400">
-                        {ex.bullets.map((b, j) => <li key={j} className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400" />{b}</li>)}
-                      </ul>
-                    )}
-                  </article>
-                </Reveal>
-              ))}
-              {!data.experience.length && <p className="text-sm text-slate-500">Experience will appear here soon.</p>}
-            </div>
-          </div>
-          <div>
-            <Reveal><h3 className="mb-7 flex items-center gap-2.5 font-display text-xl font-bold text-white"><GraduationCap className="text-cyan-300" size={21} /> Education & Courses</h3></Reveal>
-            <div className="relative space-y-6 border-l border-white/10 pl-7">
-              {[...edu, ...courses].map((ed, i) => (
-                <Reveal key={ed.id} delay={i * 80}>
-                  <article className="glass relative rounded-3xl p-6">
-                    <span className="absolute -left-[37px] top-7 flex h-4 w-4 items-center justify-center rounded-full border-4 border-[#05050a] bg-cyan-400" aria-hidden />
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h4 className="font-display text-lg font-bold text-white">{ed.title}</h4>
-                      {ed.year && <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-3 py-1 text-[11px] font-semibold text-violet-200">{ed.year}</span>}
-                    </div>
-                    <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-400">
-                      {ed.kind === 'course' ? <Award size={14} className="text-amber-300" /> : <GraduationCap size={14} className="text-cyan-300" />}
-                      {ed.institution}{ed.kind === 'course' ? ' · Course' : ''}
-                    </p>
-                  </article>
-                </Reveal>
-              ))}
-              {!data.education.length && <p className="text-sm text-slate-500">Education will appear here soon.</p>}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Featured projects */}
-      <section id="projects" className="relative scroll-mt-24 border-y border-white/6 bg-white/[0.015] py-20 sm:py-28">
+      <section className="relative py-20 sm:py-24">
         <div className="absolute right-0 top-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[130px]" aria-hidden />
         <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHead eyebrow="Selected Work" title={data.settings.projects_heading || 'Featured'} accent={data.settings.projects_heading ? '' : 'Projects'} sub="A selection of production-ready applications I've designed, built and deployed — from SaaS platforms to e-commerce, healthcare and AI automation systems." />
+            <SectionHead eyebrow="Selected Work" title="My" accent="Projects" sub="A selection of production-ready applications I've designed, built and deployed — from SaaS platforms to e-commerce, healthcare and AI automation systems." />
             <Reveal delay={120}><Link to="/projects" className="mb-10 inline-flex items-center gap-2 border-b border-cyan-400/50 pb-1 text-sm font-semibold text-white transition hover:gap-3 hover:text-cyan-300 sm:mb-14">View All Projects <ArrowRight size={15} /></Link></Reveal>
           </div>
           {shown.length ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {shown.map((pr, i) => <ProjectCard key={pr.id} p={pr} delay={(i % 3) * 90} />)}
             </div>
-          ) : <p className="text-sm text-slate-500">Projects will appear here soon.</p>}
+          ) : <p className="text-sm text-slate-400">Projects will appear here soon.</p>}
         </div>
       </section>
 
-      {/* Services */}
-      <section id="services" className="mx-auto w-full max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
-        <SectionHead eyebrow="What I Do" title={data.settings.services_heading || 'My'} accent={data.settings.services_heading ? '' : 'Services'} sub="One partner for your whole digital product — build it, automate it, market it." />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {data.services.map((sv, i) => {
-            const Icon = SERVICE_ICONS[(sv.icon || '').toLowerCase()] || Sparkles;
-            return (
-              <Reveal key={sv.id} delay={(i % 4) * 80} className="h-full">
-                <article {...tiltProps()} className="tilt glass group h-full rounded-3xl p-6">
-                  <span className="grad-bg flex h-13 w-13 items-center justify-center rounded-2xl p-3 text-white shadow-lg shadow-violet-600/40 transition group-hover:scale-110"><Icon size={24} /></span>
-                  <h3 className="mt-5 font-display text-lg font-bold leading-snug text-white">{sv.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-400">{sv.description}</p>
-                  <a href="#contact" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 transition hover:gap-2.5">Start a project <ArrowRight size={14} /></a>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Testimonials (only when real data exists) */}
-      {data.testimonials.length > 0 && (
-        <section id="testimonials" className="border-y border-white/6 bg-white/[0.015] py-20 sm:py-28">
-          <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-            <SectionHead eyebrow="Kind Words" title="Client" accent="Testimonials" />
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {data.testimonials.map((t, i) => (
-                <Reveal key={t.id} delay={(i % 3) * 90} className="h-full">
-                  <figure className="glass flex h-full flex-col rounded-3xl p-7">
-                    <Quote className="text-violet-300" size={26} />
-                    <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-slate-300">“{t.quote}”</blockquote>
-                    <figcaption className="mt-6 flex items-center gap-3 border-t border-white/8 pt-5">
-                      <span className="grad-bg flex h-11 w-11 items-center justify-center rounded-full font-display font-bold text-white">{t.name.charAt(0)}</span>
-                      <span><span className="block font-semibold text-white">{t.name}</span><span className="text-xs text-slate-400">{t.role}</span></span>
-                    </figcaption>
-                  </figure>
-                </Reveal>
-              ))}
-            </div>
+      {/* Services preview */}
+      <section className="border-y border-white/6 bg-white/[0.015] py-20 sm:py-24">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHead eyebrow="What I Do" title="My" accent="Services" sub="One partner for your whole digital product — build it, automate it, market it." />
+            <Reveal delay={120}><Link to="/services" className="mb-10 inline-flex items-center gap-2 border-b border-cyan-400/50 pb-1 text-sm font-semibold text-white transition hover:gap-3 hover:text-cyan-300 sm:mb-14">All Services in Detail <ArrowRight size={15} /></Link></Reveal>
           </div>
-        </section>
-      )}
-
-      <Contact data={data} />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {data.services.map((sv, i) => {
+              const Icon = SERVICE_ICONS[(sv.icon || '').toLowerCase()] || Sparkles;
+              return (
+                <Reveal key={sv.id} delay={(i % 4) * 80} className="h-full">
+                  <Link to="/services" {...tiltProps()} className="tilt glass group block h-full rounded-3xl p-6">
+                    <span className="grad-bg flex h-13 w-13 items-center justify-center rounded-2xl p-3 text-white shadow-lg shadow-violet-600/40 transition group-hover:scale-110"><Icon size={24} /></span>
+                    <h3 className="mt-5 font-display text-lg font-bold leading-snug text-white">{sv.title}</h3>
+                    <p className="mt-2.5 line-clamp-4 text-sm leading-relaxed text-slate-400">{sv.description}</p>
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300">Learn more <ArrowRight size={14} /></span>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
+          <div className="pb-2"><CtaBand data={data} /></div>
+        </div>
+      </section>
     </main>
   );
 }

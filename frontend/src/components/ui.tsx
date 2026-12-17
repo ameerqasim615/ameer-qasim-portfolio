@@ -40,7 +40,7 @@ export function loadSite(force = false) {
   return cache;
 }
 export function useSite() {
-  const [state, setState] = useState<{ data: SiteData | null; live: boolean; loading: boolean }>({ data: null, live: true, loading: true });
+  const [state, setState] = useState<{ data: SiteData | null; live: boolean; loading: boolean }>({ data: FALLBACK, live: true, loading: false });
   useEffect(() => { let on = true; loadSite().then((r) => { if (on) setState({ data: r.data, live: r.live, loading: false }); }); return () => { on = false; }; }, []);
   return state;
 }
@@ -135,16 +135,15 @@ export function ProjectCard({ p, delay = 0 }: { p: Project; delay?: number }) {
   return (
     <Reveal delay={delay} className="h-full">
       <article {...tiltProps()} className="tilt group glass flex h-full flex-col overflow-hidden rounded-3xl">
-        <Link to={`/projects/${p.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-[#0d0d1c]" aria-label={p.title}>
+        <Link to={`/projects/${p.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-[#0d0d1c]" aria-label={`${p.title} — ${p.category}`}>
           {p.image_url ? (
-            <img src={p.image_url} alt={`${p.title} screenshot`} loading="lazy" className="card-img h-full w-full object-cover object-top" />
+            <img src={p.image_url} alt={`${p.title} screenshot`} width={800} height={500} loading="lazy" decoding="async" className="card-img h-full w-full object-cover object-top" />
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(ellipse_at_30%_20%,rgba(139,92,246,.45),transparent_55%),radial-gradient(ellipse_at_80%_90%,rgba(34,211,238,.4),transparent_55%),#0d0d1c]">
               <span className="font-display text-4xl font-bold grad-text">{p.title.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
             </div>
           )}
           <span className="glass-strong absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-semibold text-cyan-200">{p.category}</span>
-          {p.featured === 1 && <span className="grad-bg absolute right-3 top-3 rounded-full px-3 py-1 text-[11px] font-bold text-white">Featured</span>}
           <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05050a]/70 via-transparent to-transparent opacity-70" />
         </Link>
         <div className="flex flex-1 flex-col p-5 sm:p-6">
@@ -160,7 +159,7 @@ export function ProjectCard({ p, delay = 0 }: { p: Project; delay?: number }) {
               <a href={p.live_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 transition hover:gap-2.5 hover:text-cyan-200">
                 Live Demo <ArrowRight size={15} />
               </a>
-            ) : <span className="text-sm text-slate-500">Live demo soon</span>}
+            ) : <span className="text-sm text-slate-400">Live demo soon</span>}
             <span className="flex gap-2">
               {p.github_url && <a href={p.github_url} target="_blank" rel="noreferrer" aria-label={`${p.title} on GitHub`} className="glass flex h-9 w-9 items-center justify-center rounded-full text-slate-300 transition hover:border-violet-400/60 hover:text-white"><Github size={16} /></a>}
               <Link to={`/projects/${p.slug}`} aria-label={`${p.title} details`} className="glass flex h-9 w-9 items-center justify-center rounded-full text-slate-300 transition hover:border-cyan-400/60 hover:text-white"><ExternalLink size={15} /></Link>
@@ -179,7 +178,7 @@ export function Loading({ label = 'Loading…' }: { label?: string }) {
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="skeleton aspect-[4/3] rounded-3xl" />)}
       </div>
-      <p className="mt-6 text-center text-sm text-slate-500">{label}</p>
+      <p className="mt-6 text-center text-sm text-slate-400">{label}</p>
     </div>
   );
 }

@@ -5,7 +5,7 @@ export interface Stat { value: string; label: string }
 export interface Profile {
   id?: number; name: string; roles: string[]; tagline: string; about: string;
   picture_url: string; location: string; availability: string; email: string;
-  linkedin: string; github: string; stats: Stat[]; hero_badge: string; footer_text: string;
+  linkedin: string; github: string; fiverr: string; upwork: string; stats: Stat[]; hero_badge: string; footer_text: string;
 }
 export interface Skill { id: number; name: string; category: string; sort_order: number }
 export interface Project {
@@ -51,12 +51,15 @@ export function normalizeSite(raw: Record<string, unknown>): SiteData {
   let settings: Record<string, string> = {};
   if (Array.isArray(raw.settings)) for (const r of raw.settings as Record<string, unknown>[]) settings[s(r.key)] = s(r.value);
   else if (raw.settings && typeof raw.settings === 'object') settings = Object.fromEntries(Object.entries(raw.settings as Record<string, unknown>).map(([k, v]) => [k, s(v)]));
+  // Social profile URLs are admin-editable site settings (fiverr_url / upwork_url).
+  const fiverr = s(p.fiverr) || settings.fiverr_url || '';
+  const upwork = s(p.upwork) || settings.upwork_url || '';
   return {
     profile: {
       id: n(p.id) || 1, name: s(p.name) || 'Ameer Qasim', roles: arr<string>(p.roles),
-      tagline: s(p.tagline), about: s(p.about), picture_url: s(p.picture_url) || '/ameer.png',
+      tagline: s(p.tagline), about: s(p.about), picture_url: s(p.picture_url) || '/ameer.webp',
       location: s(p.location), availability: s(p.availability), email: s(p.email),
-      linkedin: s(p.linkedin), github: s(p.github),
+      linkedin: s(p.linkedin), github: s(p.github), fiverr, upwork,
       stats: arr<Stat>(p.stats).map((x) => ({ value: s((x as Stat).value), label: s((x as Stat).label) })),
       hero_badge: s(p.hero_badge), footer_text: s(p.footer_text),
     },
@@ -82,7 +85,7 @@ export function normalizeProject(x: Record<string, unknown>): Project {
 const P = (id: number, slug: string, title: string, category: string, short: string, img: string, live: string, gh: string, tech: string[]): Project => ({
   id, slug, title, category, short_desc: short, long_desc: short, features: [], tech,
   image_url: img, live_url: live, github_url: `https://github.com/ameerqasim615/${gh}`,
-  featured: id <= 6 ? 1 : 0, sort_order: id,
+  featured: 0, sort_order: id,
 });
 const STACK = ['React', 'TypeScript', 'Cloudflare Workers', 'D1 Database', 'Tailwind CSS'];
 export const FALLBACK: SiteData = {
@@ -91,9 +94,10 @@ export const FALLBACK: SiteData = {
     roles: ['Full Stack Developer', 'AI Automation Expert', 'n8n Workflow Builder', 'Digital Marketer'],
     tagline: 'I build fast, scalable web applications and intelligent automations that turn ideas into real products — from clean APIs and modern frontends to AI-powered workflows that save time.',
     about: 'Full Stack Developer and AI Automation Expert based in Pakistan, working worldwide. I design, build and deploy complete web products — modern React frontends, secure APIs, real databases, admin dashboards and AI-powered n8n automations — and I also run Meta & TikTok ad campaigns and design creatives with Canva. Every project I ship is live, tested and running on free Cloudflare hosting.',
-    picture_url: '/ameer.png', location: 'Based in Pakistan · Working Worldwide',
+    picture_url: '/ameer.webp', location: 'Based in Pakistan · Working Worldwide',
     availability: 'Available for work', email: 'ameerqasim115@gmail.com',
     linkedin: 'https://linkedin.com/in/ameer-qasim-67b64a423', github: 'https://github.com/ameerqasim615',
+    fiverr: 'https://www.fiverr.com/s/Dm5adBA', upwork: 'https://www.upwork.com/freelancers/~0151eddc902ac5aabf?mp_source=share',
     stats: [{ value: '15+', label: 'Live Projects' }, { value: '592+', label: 'API Tests Passed' }, { value: '15', label: 'GitHub Repositories' }],
     hero_badge: 'Available for work', footer_text: 'Built with React, TypeScript & Cloudflare.',
   },
@@ -107,21 +111,21 @@ export const FALLBACK: SiteData = {
     ...['Git', 'GitHub', 'VS Code', 'Docker', 'Postman', 'Figma', 'Cloudflare'].map((name, i) => ({ id: 120 + i, name, category: 'Tools', sort_order: i })),
   ],
   projects: [
-    P(1, 'keyhaven-estates', 'Keyhaven Estates', 'Real Estate', 'Full-stack real estate platform with property listings, search & filters, agent profiles, saved homes and an admin dashboard.', '/projects/01.jpg', 'https://keyhaven-estates.pages.dev', 'keyhaven-estates-real-estate', STACK),
-    P(2, 'amplivo', 'Amplivo', 'Digital Marketing', 'Digital marketing agency website with services, case studies, blog, lead capture and a full admin CMS.', '/projects/02.jpg', 'https://amplivo-agency.pages.dev', 'amplivo-digital-marketing-agency', STACK),
-    P(3, 'atelier-noir', 'ATELIER NOIR', 'E-Commerce', 'Premium fashion e-commerce store with cart, checkout, orders, wishlist and admin product management.', '/projects/03.jpg', 'https://atelier-noir-store.pages.dev', 'atelier-noir-ecommerce-fashion-store', STACK),
-    P(4, 'saffron-ember', 'Saffron Ember', 'Restaurant', 'Restaurant website with menu, table reservations, online ordering flow and admin management.', '/projects/04.jpg', 'https://saffron-ember-aiy.pages.dev', 'saffron-ember-restaurant', STACK),
-    P(5, 'planforge', 'PlanForge', 'SaaS', 'SaaS project-management app with boards, tasks, teams, dashboards and role-based access.', '/projects/05.jpg', 'https://planforge-pm.pages.dev', 'planforge-saas-project-management', STACK),
-    P(6, 'shifacare-clinic', 'ShifaCare Clinic', 'Healthcare', 'Medical clinic platform with doctor profiles, appointment booking and an admin dashboard.', '/projects/06.jpg', 'https://shifacare-clinic.pages.dev', 'shifacare-medical-clinic', STACK),
-    P(7, 'solara-journeys', 'Solara Journeys', 'Travel', 'Travel booking platform with destinations, tour packages, booking flow and admin controls.', '/projects/07.jpg', 'https://solara-journeys.pages.dev', 'solara-journeys-travel-booking', STACK),
-    P(8, 'learnloop-academy', 'LearnLoop Academy', 'LMS', 'Learning management system with courses, lessons, student dashboards and progress tracking.', '/projects/08.jpg', 'https://learnloop-academy.pages.dev', 'learnloop-academy-lms', STACK),
-    P(9, 'ironforge-builders', 'IronForge Builders', 'Construction', 'Construction company website with projects portfolio, services, quote requests and admin CMS.', '/projects/09.jpg', 'https://ironforge-builders.pages.dev', 'ironforge-builders-construction', STACK),
-    P(10, 'alex-carter-portfolio', 'Alex Carter Portfolio (Demo)', 'Portfolio', 'Demo creative portfolio template with projects, services, blog, testimonials and a full admin CMS.', '/projects/10.jpg', 'https://alex-carter-portfolio-dzo.pages.dev', 'alex-carter-creative-portfolio', STACK),
-    P(11, 'cybershield', 'CyberShield', 'Landing Page', 'Cybersecurity SaaS landing page built with pure HTML5/CSS3 — Lighthouse Accessibility, Best Practices & SEO at 100.', '/projects/cybershield.png', 'https://cybershield-landing.pages.dev', 'CyberShield', ['HTML5', 'CSS3', 'Responsive Design']),
-    P(12, 'estate-gold', 'Estate Gold', 'Real Estate', 'Luxury real estate website with property showcases and lead generation.', '', 'https://estate-gold.pages.dev', 'estate-gold', ['React', 'TypeScript', 'Tailwind CSS']),
-    P(13, 'tokenstudio', 'TokenStudio', 'Design System', 'CSS design-token and component system with a live component gallery.', '/projects/tokenstudio.png', 'https://css-token-component-set.pages.dev', 'css-token-component-set', ['CSS3', 'Design Tokens', 'HTML5']),
-    P(14, 'securepass-generator', 'SecurePass Generator', 'Tool', 'Secure password generator tool with strength options and one-click copy.', '/projects/securepass.png', 'https://securepass-generator-b1h.pages.dev', 'SecurePass-Generator', ['JavaScript', 'HTML5', 'CSS3']),
-    P(15, 'nexa-saas-dashboard', 'Nexa SaaS Dashboard', 'Dashboard', 'SaaS analytics dashboard with charts, widgets and a modern dark UI.', '/projects/nexa.png', 'https://nexa-saas-dashboard.pages.dev', 'nexa-saas-dashboard', ['React', 'TypeScript', 'Charts']),
+    P(1, 'keyhaven-estates', 'Keyhaven Estates', 'Real Estate', 'Full-stack real estate platform with property listings, search & filters, agent profiles, saved homes and an admin dashboard.', '/projects/01.webp', 'https://keyhaven-estates.pages.dev', 'keyhaven-estates-real-estate', STACK),
+    P(2, 'amplivo', 'Amplivo', 'Digital Marketing', 'Digital marketing agency website with services, case studies, blog, lead capture and a full admin CMS.', '/projects/02.webp', 'https://amplivo-agency.pages.dev', 'amplivo-digital-marketing-agency', STACK),
+    P(3, 'atelier-noir', 'ATELIER NOIR', 'E-Commerce', 'Premium fashion e-commerce store with cart, checkout, orders, wishlist and admin product management.', '/projects/03.webp', 'https://atelier-noir-store.pages.dev', 'atelier-noir-ecommerce-fashion-store', STACK),
+    P(4, 'saffron-ember', 'Saffron Ember', 'Restaurant', 'Restaurant website with menu, table reservations, online ordering flow and admin management.', '/projects/04.webp', 'https://saffron-ember-aiy.pages.dev', 'saffron-ember-restaurant', STACK),
+    P(5, 'planforge', 'PlanForge', 'SaaS', 'SaaS project-management app with boards, tasks, teams, dashboards and role-based access.', '/projects/05.webp', 'https://planforge-pm.pages.dev', 'planforge-saas-project-management', STACK),
+    P(6, 'shifacare-clinic', 'ShifaCare Clinic', 'Healthcare', 'Medical clinic platform with doctor profiles, appointment booking and an admin dashboard.', '/projects/06.webp', 'https://shifacare-clinic.pages.dev', 'shifacare-medical-clinic', STACK),
+    P(7, 'solara-journeys', 'Solara Journeys', 'Travel', 'Travel booking platform with destinations, tour packages, booking flow and admin controls.', '/projects/07.webp', 'https://solara-journeys.pages.dev', 'solara-journeys-travel-booking', STACK),
+    P(8, 'learnloop-academy', 'LearnLoop Academy', 'LMS', 'Learning management system with courses, lessons, student dashboards and progress tracking.', '/projects/08.webp', 'https://learnloop-academy.pages.dev', 'learnloop-academy-lms', STACK),
+    P(9, 'ironforge-builders', 'IronForge Builders', 'Construction', 'Construction company website with projects portfolio, services, quote requests and admin CMS.', '/projects/09.webp', 'https://ironforge-builders.pages.dev', 'ironforge-builders-construction', STACK),
+    P(10, 'alex-carter-portfolio', 'Alex Carter Portfolio (Demo)', 'Portfolio', 'Demo creative portfolio template with projects, services, blog, testimonials and a full admin CMS.', '/projects/10.webp', 'https://alex-carter-portfolio-dzo.pages.dev', 'alex-carter-creative-portfolio', STACK),
+    P(11, 'cybershield', 'CyberShield', 'Landing Page', 'Cybersecurity SaaS landing page built with pure HTML5/CSS3 — Lighthouse Accessibility, Best Practices & SEO at 100.', '/projects/cybershield.webp', 'https://cybershield-landing.pages.dev', 'CyberShield', ['HTML5', 'CSS3', 'Responsive Design']),
+    P(12, 'estate-gold', 'Estate Gold', 'Real Estate', 'Luxury real estate website with property showcases and lead generation.', '/projects/estate-gold.webp', 'https://estate-gold.pages.dev', 'estate-gold', ['React', 'TypeScript', 'Tailwind CSS']),
+    P(13, 'tokenstudio', 'TokenStudio', 'Design System', 'CSS design-token and component system with a live component gallery.', '/projects/tokenstudio.webp', 'https://css-token-component-set.pages.dev', 'css-token-component-set', ['CSS3', 'Design Tokens', 'HTML5']),
+    P(14, 'securepass-generator', 'SecurePass Generator', 'Tool', 'Secure password generator tool with strength options and one-click copy.', '/projects/securepass.webp', 'https://securepass-generator-b1h.pages.dev', 'SecurePass-Generator', ['JavaScript', 'HTML5', 'CSS3']),
+    P(15, 'nexa-saas-dashboard', 'Nexa SaaS Dashboard', 'Dashboard', 'SaaS analytics dashboard with charts, widgets and a modern dark UI.', '/projects/nexa.webp', 'https://nexa-saas-dashboard.pages.dev', 'nexa-saas-dashboard', ['React', 'TypeScript', 'Charts']),
   ],
   services: [
     { id: 1, title: 'Full-Stack Web Development', description: 'Complete web applications — React/Next.js frontends, Node.js & Cloudflare Workers APIs, real databases, auth, admin dashboards and deployment on free hosting.', icon: 'code', sort_order: 1 },
