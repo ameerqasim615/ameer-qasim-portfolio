@@ -170,7 +170,7 @@ export default function Home() {
             <SectionHead eyebrow="About Me" title="Developer, automator," accent="marketer" />
             <Reveal delay={100}>
               <p className="-mt-4 text-[15px] leading-relaxed text-slate-400 sm:text-base">{aboutFirst}</p>
-              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+              <ul className="hscroll hscroll-sm mt-7 grid gap-3 sm:grid-cols-2">
                 {['15+ production websites live on Cloudflare', 'Real databases, auth & admin dashboards', 'AI workflows with n8n, Gemini & ChatGPT', 'Meta & TikTok ads + Canva creatives'].map((t) => (
                   <li key={t} className="flex items-start gap-2.5 text-sm text-slate-300"><CheckCircle2 size={17} className="mt-0.5 shrink-0 text-cyan-300" />{t}</li>
                 ))}
@@ -191,7 +191,7 @@ export default function Home() {
             <SectionHead eyebrow="My Stack" title="Skills &" accent="Expertise" sub="The tools I use every day to design, build, automate and grow digital products." />
             <Reveal delay={120}><Link to="/skills" className="mb-10 inline-flex items-center gap-2 border-b border-cyan-400/50 pb-1 text-sm font-semibold text-white transition hover:gap-3 hover:text-cyan-300 sm:mb-14">All Skills in Detail <ArrowRight size={15} /></Link></Reveal>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="hscroll grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {skillGroups.map(([cat, names], i) => {
               const Icon = CAT_ICONS[cat] || Sparkles;
               return (
@@ -224,7 +224,7 @@ export default function Home() {
             <Reveal delay={120}><Link to="/projects" className="mb-10 inline-flex items-center gap-2 border-b border-cyan-400/50 pb-1 text-sm font-semibold text-white transition hover:gap-3 hover:text-cyan-300 sm:mb-14">View All Projects <ArrowRight size={15} /></Link></Reveal>
           </div>
           {shown.length ? (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="hscroll grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {shown.map((pr, i) => <ProjectCard key={pr.id} p={pr} delay={(i % 3) * 90} />)}
             </div>
           ) : <p className="text-sm text-slate-400">Projects will appear here soon.</p>}
@@ -238,7 +238,7 @@ export default function Home() {
             <SectionHead eyebrow="What I Do" title="My" accent="Services" sub="One partner for your whole digital product — build it, automate it, market it." />
             <Reveal delay={120}><Link to="/services" className="mb-10 inline-flex items-center gap-2 border-b border-cyan-400/50 pb-1 text-sm font-semibold text-white transition hover:gap-3 hover:text-cyan-300 sm:mb-14">All Services in Detail <ArrowRight size={15} /></Link></Reveal>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="hscroll hscroll-sm grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {data.services.map((sv, i) => {
               const Icon = SERVICE_ICONS[(sv.icon || '').toLowerCase()] || Sparkles;
               return (

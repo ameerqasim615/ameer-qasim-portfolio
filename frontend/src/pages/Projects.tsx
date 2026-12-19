@@ -49,7 +49,7 @@ export function ProjectsPage() {
               <Search size={20} className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" />
               <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search projects, tech, categories…" className="field !rounded-full !py-4 !pl-13 !pr-5 !text-base shadow-2xl shadow-black/40" aria-label="Search projects" />
             </label>
-            <div className="mt-5 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter by category">
+            <div className="hscroll-chips mt-5 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter by category">
               {categories.map((c) => (
                 <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}
                   className={`min-h-11 rounded-full px-4 py-2.5 text-[13px] font-semibold transition ${cat === c ? 'grad-bg text-white shadow-lg shadow-violet-600/40' : 'border border-white/12 bg-white/[0.04] text-slate-300 hover:border-violet-400/50 hover:text-white'}`}>
@@ -63,7 +63,7 @@ export function ProjectsPage() {
           </div>
         </Reveal>
         {shown.length ? (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="hscroll mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((p, i) => <ProjectCard key={p.id || p.slug} p={p} delay={(i % 3) * 70} />)}
           </div>
         ) : (
@@ -144,7 +144,7 @@ export function ProjectDetailPage() {
             {p.features.length > 0 && (
               <>
                 <h2 className="mt-10 font-display text-2xl font-bold text-white">Key features</h2>
-                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                <ul className="hscroll hscroll-sm mt-5 grid gap-3 sm:grid-cols-2">
                   {p.features.map((f) => (
                     <li key={f} className="glass flex items-start gap-2.5 rounded-2xl px-4 py-3.5 text-sm text-slate-200"><CheckCircle2 size={17} className="mt-0.5 shrink-0 text-cyan-300" />{f}</li>
                   ))}
@@ -173,7 +173,7 @@ export function ProjectDetailPage() {
         {more.length > 0 && (
           <section className="mt-20">
             <SectionHead eyebrow="Keep Exploring" title="More" accent="Projects" />
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="hscroll grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {more.map((x, i) => <ProjectCard key={x.id} p={x} delay={i * 80} />)}
             </div>
           </section>

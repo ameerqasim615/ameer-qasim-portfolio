@@ -60,7 +60,7 @@ export function AboutPage() {
           </Reveal>
           <Reveal delay={160}>
             <h2 className="mt-12 font-display text-2xl font-bold text-white">What I bring to a project</h2>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            <ul className="hscroll hscroll-sm mt-5 grid gap-3 sm:grid-cols-2">
               {[
                 'Complete products — frontend, API, database and admin dashboard',
                 'Security first: hashed passwords, signed tokens, validated inputs',
@@ -78,7 +78,7 @@ export function AboutPage() {
             </ul>
           </Reveal>
           <Reveal delay={200}>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            <div className="hscroll mt-10 grid gap-4 sm:grid-cols-2">
               <div className="glass rounded-3xl p-6">
                 <h3 className="flex items-center gap-2 font-display font-bold text-white"><Languages size={18} className="text-violet-300" /> Languages</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-400">Urdu (fluent) and English (intermediate) — comfortable working with clients in Pakistan and worldwide.</p>
@@ -99,7 +99,7 @@ export function AboutPage() {
       {d.testimonials.length > 0 && (
         <section className="mt-20">
           <Reveal><h2 className="font-display text-3xl font-bold text-white">Client <span className="grad-text">Testimonials</span></h2></Reveal>
-          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="hscroll mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {d.testimonials.map((t, i) => (
               <Reveal key={t.id} delay={(i % 3) * 90} className="h-full">
                 <figure className="glass flex h-full flex-col rounded-3xl p-7">
@@ -142,7 +142,7 @@ export function SkillsPage() {
           <span className="glass rounded-full px-4 py-2 font-semibold text-emerald-300">{d.profile.availability}</span>
         </p>
       </Reveal>
-      <div className="mt-12 space-y-6">
+      <div className="hscroll mt-12 space-y-6">
         {groups.map(([cat, names], i) => {
           const Icon = CAT_ICONS[cat] || Sparkles;
           const info = SKILL_CATEGORY_INFO[cat];
@@ -187,7 +187,7 @@ export function ServicesPage() {
   return (
     <PageShell>
       <PageHero eyebrow="What I Do" title="My" accent="Services" sub={d.settings.services_intro || PAGE_INTROS.services} />
-      <div className="mt-14 space-y-8">
+      <div className="hscroll mt-14 space-y-8">
         {d.services.map((sv, i) => {
           const key = (sv.icon || '').toLowerCase();
           const Icon = SERVICE_ICONS[key] || Sparkles;
@@ -253,7 +253,7 @@ export function ExperiencePage() {
       <div className="mt-14 grid items-start gap-14 lg:grid-cols-2">
         <section>
           <Reveal><h2 className="mb-8 flex items-center gap-2.5 font-display text-2xl font-bold text-white"><Briefcase className="text-violet-300" size={22} /> Work Experience</h2></Reveal>
-          <div className="relative space-y-6 border-l border-white/10 pl-7">
+          <div className="hscroll hscroll-timeline relative space-y-6 border-l border-white/10 pl-7">
             {d.experience.map((ex, i) => (
               <Reveal key={ex.id} delay={i * 90}>
                 <article className="glass relative rounded-3xl p-6 sm:p-7">
@@ -296,7 +296,7 @@ export function ExperiencePage() {
         </section>
         <section>
           <Reveal><h2 className="mb-8 flex items-center gap-2.5 font-display text-2xl font-bold text-white"><GraduationCap className="text-cyan-300" size={23} /> Education</h2></Reveal>
-          <div className="relative space-y-6 border-l border-white/10 pl-7">
+          <div className="hscroll hscroll-timeline relative space-y-6 border-l border-white/10 pl-7">
             {edu.map((ed, i) => (
               <Reveal key={ed.id} delay={i * 80}>
                 <article className="glass relative rounded-3xl p-6 sm:p-7">
@@ -311,7 +311,7 @@ export function ExperiencePage() {
             ))}
           </div>
           <Reveal><h2 className="mb-8 mt-14 flex items-center gap-2.5 font-display text-2xl font-bold text-white"><Award className="text-amber-300" size={22} /> Courses & Training</h2></Reveal>
-          <div className="relative space-y-6 border-l border-white/10 pl-7">
+          <div className="hscroll hscroll-timeline relative space-y-6 border-l border-white/10 pl-7">
             {courses.map((ed, i) => (
               <Reveal key={ed.id} delay={i * 80}>
                 <article className="glass relative rounded-3xl p-6 sm:p-7">

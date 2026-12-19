@@ -50,15 +50,15 @@ export function socialList(data: SiteData): Social[] {
 
 /** Small square boxes: icon on top, name below. URLs never shown as text. */
 export function SocialLinks({ data, size = 'md', className = '' }: { data: SiteData; size?: 'sm' | 'md' | 'lg'; className?: string }) {
-  const box = size === 'lg' ? 'h-24 w-24 text-sm' : size === 'sm' ? 'h-[72px] w-[72px] text-xs' : 'h-20 w-20 text-[13px]';
+  const box = size === 'lg' ? 'sm:h-24 sm:w-24 sm:text-sm' : size === 'sm' ? 'sm:h-[72px] sm:w-[72px] sm:text-xs' : 'sm:h-20 sm:w-20 sm:text-[13px]';
   return (
-    <div className={`flex flex-wrap gap-3 ${className}`}>
+    <div className={`flex flex-nowrap gap-2 sm:flex-wrap sm:gap-3 ${className}`}>
       {socialList(data).map((s) => (
         <a key={s.name} href={s.href} {...(s.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noreferrer' })}
           aria-label={`${s.name} profile`}
-          className={`glass flex ${box} flex-col items-center justify-center gap-2 rounded-2xl font-semibold text-slate-200 transition hover:-translate-y-1 ${s.hover}`}>
-          <span className="flex h-6 items-center">{s.icon}</span>
-          <span>{s.name}</span>
+          className={`glass flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-semibold text-slate-200 transition hover:-translate-y-1 sm:flex-none sm:gap-2 sm:rounded-2xl ${box} ${s.hover}`}>
+          <span className="flex h-5 items-center sm:h-6">{s.icon}</span>
+          <span className="max-w-full truncate px-0.5">{s.name}</span>
         </a>
       ))}
     </div>
@@ -162,7 +162,7 @@ export function ContactForm() {
 export function InfoCards({ data }: { data: SiteData }) {
   const p = data.profile;
   return (
-    <ul className="space-y-4 text-sm">
+    <ul className="hscroll hscroll-sm space-y-4 text-sm">
       {p.location && (
         <li className="glass flex items-center gap-3.5 rounded-2xl px-5 py-4">
           <MapPin className="shrink-0 text-violet-300" size={19} />

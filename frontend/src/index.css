@@ -90,3 +90,46 @@ select.field option { background:#0b0b16; }
   .marquee-track { animation-duration: 46s; }
 }
 :focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; border-radius: 6px; }
+
+/* ===== Mobile horizontal scroll rows (2026-12-18 user request) =====
+   Boxes sections swipe left<->right on mobile; desktop grid unchanged. */
+@media (max-width: 767px) {
+  .hscroll {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-bottom: 10px;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    scroll-padding-inline: 20px;
+  }
+  .hscroll::-webkit-scrollbar { display: none; }
+  .hscroll > * {
+    flex: 0 0 84%;
+    max-width: 84%;
+    scroll-snap-align: start;
+  }
+  .hscroll-sm > * { flex-basis: 70%; max-width: 70%; }
+  .hscroll-xs > * { flex-basis: 52%; max-width: 52%; }
+  .hscroll > .reveal { height: auto; }
+  /* timeline lists become rows too: hide the vertical line/dots offset */
+  .hscroll-timeline { border-left: 0 !important; padding-left: 20px !important; }
+  .hscroll-timeline article > span[aria-hidden] { display: none; }
+  /* filter chips: one swipeable line */
+  .hscroll-chips {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    justify-content: flex-start !important;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+  .hscroll-chips::-webkit-scrollbar { display: none; }
+  .hscroll-chips > * { flex-shrink: 0; }
+}
